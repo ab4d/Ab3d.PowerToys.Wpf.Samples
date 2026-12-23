@@ -46,7 +46,6 @@
                 <ToggleButton Name="EditPositionsToggleButton" Content="Edit positions" VerticalAlignment="Center" Padding="10 3" Click="EditPositionsToggleButton_OnClick"/>
             </StackPanel>
 
-
             <StackPanel Grid.Column="3" Grid.Row="0" Orientation="Horizontal" Margin="10 0 0 0">
         
                 <StackPanel Orientation="Vertical">

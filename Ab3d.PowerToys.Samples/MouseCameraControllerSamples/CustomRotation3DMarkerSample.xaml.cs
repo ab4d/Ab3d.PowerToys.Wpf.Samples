@@ -19,13 +19,13 @@ using Ab3d.Visuals;
 namespace Ab3d.PowerToys.Samples.MouseCameraControllerSamples
 {
     /// <summary>
-    /// Interaction logic for CustomRotation3DMarker.xaml
+    /// Interaction logic for CustomRotation3DMarkerSample.xaml
     /// </summary>
-    public partial class CustomRotation3DMarker : Page
+    public partial class CustomRotation3DMarkerSample : Page
     {
         private CustomMouseCameraController _customMouseCameraController;
 
-        public CustomRotation3DMarker()
+        public CustomRotation3DMarkerSample()
         {
             InitializeComponent();
 

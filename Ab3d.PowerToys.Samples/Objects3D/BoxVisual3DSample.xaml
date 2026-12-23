@@ -28,6 +28,8 @@
                                      XCellsCount="{Binding ElementName=XCellsCountSlider, Path=Value}"
                                      YCellsCount="{Binding ElementName=YCellsCountSlider, Path=Value}"
                                      ZCellsCount="{Binding ElementName=ZCellsCountSlider, Path=Value}"
+                                     BevelAmount="{Binding ElementName=BevelAmountSlider, Path=Value}"
+                                     BevelSegments="{Binding ElementName=BevelSegmentsSlider, Path=Value}"
                                      UseCachedMeshGeometry3D="False"
                                      GeometryChanged="BoxVisual3D1_GeometryChanged"/>
                 <ModelVisual3D>
@@ -92,10 +94,10 @@
                 <TextBlock Grid.Row="1" Grid.Column="1" Foreground="Silver" Margin="0 3 0 0" Text="100 50 80"/>
             </Grid>
             <StackPanel Orientation="Horizontal">
-                <TextBlock Foreground="Silver" Margin="0 3 0 0" Text="XCellsCount:"/>
-                <TextBlock Foreground="Silver" Margin="5 3 0 0" Text="{Binding ElementName=XCellsCountSlider, Path=Value}"/>
+                <TextBlock Foreground="Silver" Margin="0 10 0 0" Text="XCellsCount:"/>
+                <TextBlock Foreground="Silver" Margin="5 10 0 0" Text="{Binding ElementName=XCellsCountSlider, Path=Value}"/>
             </StackPanel>
-            <Slider Name="XCellsCountSlider"  Width="160"
+            <Slider Name="XCellsCountSlider"  Width="160" ValueChanged="OnCellsCountSliderValueChanged"
                             Minimum="1" Maximum="10" Value="4" 
                             AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="0"
                             TickFrequency="1" TickPlacement="BottomRight" SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True"/>
@@ -104,7 +106,7 @@
                 <TextBlock Foreground="Silver" Margin="0 3 0 0" Text="YCellsCount:"/>
                 <TextBlock Foreground="Silver" Margin="5 3 0 0" Text="{Binding ElementName=YCellsCountSlider, Path=Value}"/>
             </StackPanel>
-            <Slider Name="YCellsCountSlider"  Width="160"
+            <Slider Name="YCellsCountSlider"  Width="160" ValueChanged="OnCellsCountSliderValueChanged"
                             Minimum="1" Maximum="10" Value="3" 
                             AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="0"
                             TickFrequency="1" TickPlacement="BottomRight" SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True"/>
@@ -113,10 +115,30 @@
                 <TextBlock Foreground="Silver" Margin="0 3 0 0" Text="ZCellsCount:"/>
                 <TextBlock Foreground="Silver" Margin="5 3 0 0" Text="{Binding ElementName=ZCellsCountSlider, Path=Value}"/>
             </StackPanel>
-            <Slider Name="ZCellsCountSlider"  Width="160"
+            <Slider Name="ZCellsCountSlider"  Width="160" ValueChanged="OnCellsCountSliderValueChanged"
                             Minimum="1" Maximum="10" Value="3" 
                             AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="0"
                             TickFrequency="1" TickPlacement="BottomRight" SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True"/>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Foreground="Silver" Margin="0 15 0 0" Text="BevelAmount:"/>
+                <TextBlock Foreground="Silver" Margin="5 15 0 0" Text="{Binding ElementName=BevelAmountSlider, Path=Value}"/>
+            </StackPanel>
+            <Slider Name="BevelAmountSlider"  Width="160" ValueChanged="OnBevelSliderValueChanged"
+                            Minimum="0" Maximum="25" Value="0"
+                            AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="0"
+                            TickFrequency="1" TickPlacement="BottomRight" SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True"/>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Foreground="Silver" Margin="0 3 0 0" Text="BevelSegments:"/>
+                <TextBlock Foreground="Silver" Margin="5 3 0 0" Text="{Binding ElementName=BevelSegmentsSlider, Path=Value}"/>
+            </StackPanel>
+            <Slider Name="BevelSegmentsSlider"  Width="160" ValueChanged="OnBevelSliderValueChanged"
+                            Minimum="0" Maximum="10" Value="4"
+                            AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="0"
+                            TickFrequency="1" TickPlacement="BottomRight" SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True"/>
+            <TextBlock Foreground="Silver" FontSize="10" Margin="0 10 0 0" Width="160" TextWrapping="Wrap"
+                       Text="The box is beveled only when BevelAmount and BevelSegments are more than 0 and when XCellsCount, YCellsCount and ZCellsCount are all 1."/>
         </StackPanel>
     </Grid>
 </Page>

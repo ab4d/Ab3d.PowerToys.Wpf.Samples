@@ -1,4 +1,4 @@
-﻿<Page x:Class="Ab3d.PowerToys.Samples.MouseCameraControllerSamples.CustomRotation3DMarker"
+﻿<Page x:Class="Ab3d.PowerToys.Samples.MouseCameraControllerSamples.CustomRotation3DMarkerSample"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -82,6 +82,9 @@
         </StackPanel>
 
         <TextBlock FontWeight="Bold" FontSize="20" Foreground="DimGray" Margin="10" VerticalAlignment="Top" HorizontalAlignment="Left" 
-                   Text="Using custom MouseCameraController class to provide a 3D rotation marker"/>        
+                   Text="Using custom MouseCameraController class to provide a custom 3D rotation marker"/>        
+        
+        <TextBlock Text="This samples creates a class derived from MouseCameraController and shows WireCrossVisual3D for position under mouse, or WireBoxVisual3D when a yellow or orange box is selected." 
+                   FontSize="14" VerticalAlignment="Top" HorizontalAlignment="Left"  TextWrapping="Wrap" Margin="10 40 10 0" />
     </Grid>
 </Page>

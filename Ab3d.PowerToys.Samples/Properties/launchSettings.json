@@ -2,7 +2,7 @@
   "profiles": {
     "Ab3d.PowerToys.Samples.net90": {
       "commandName": "Project",
-      "nativeDebugging": true
+      "debugEngines": "managed-dotnet,native"
     }
   }
 }

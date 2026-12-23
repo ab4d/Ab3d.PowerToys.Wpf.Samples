@@ -144,6 +144,11 @@ namespace Ab3d.PowerToys.Samples.AssimpSamples
                 _assimpAnimationController = new AssimpAnimationController(assimpWpfImporter);
                 _assimpAnimationController.AutoReverse = false;
                 _assimpAnimationController.AutoRepeat = true;
+                
+                // Before Ab3d.PowerToys v12.1 the animations started interpolated values from zero time to
+                // the value defined in the first frame. But usually the animation should not start before the
+                // first frame - to use that set SkipAnimationUntilFirstFrame to true.
+                _assimpAnimationController.SkipAnimationUntilFirstFrame = true; 
 
                 _assimpAnimationController.AfterFrameUpdated += OnAssimpAnimationControllerOnAfterFrameUpdated;
 

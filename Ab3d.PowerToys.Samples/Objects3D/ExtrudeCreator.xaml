@@ -112,6 +112,33 @@
                           Checked="OnExtrudeSettingsCheckBoxChanged" Unchecked="OnExtrudeSettingsCheckBoxChanged" />
 
             </WrapPanel>
+
+            <WrapPanel Orientation="Horizontal" Margin="0 5 0 5">
+                <TextBlock Text="Bevel:" FontWeight="Bold" VerticalAlignment="Center" Margin="0 0 10 0" />
+
+                <CheckBox Name="BottomBevelCheckBox" Content="BottomBevel" IsChecked="False" VerticalAlignment="Center"
+                          ToolTip="Adds bevel to the edges at the bottom shape"
+                          Checked="OnBevelSettingsChanged" Unchecked="OnBevelSettingsChanged" />
+                <CheckBox Name="TopBevelCheckBox" Content="TopBevel" IsChecked="False" VerticalAlignment="Center" Margin="10 0 0 0"
+                          ToolTip="Adds bevel to the edges at the top shape"
+                          Checked="OnBevelSettingsChanged" Unchecked="OnBevelSettingsChanged" />
+
+                <TextBlock Text="Amount:" Margin="20 0 3 0" VerticalAlignment="Center" />
+                <TextBox Name="BevelAmountTextBox" Text="20" Width="40" VerticalAlignment="Center" TextChanged="OnBevelSettingsTextChanged"
+                         ToolTip="The distance of a new edge from the original (it is silently reduced when it is too big)"/>
+
+                <TextBlock Text="Segments:" Margin="10 0 3 0" VerticalAlignment="Center" />
+                <TextBox Name="BevelSegmentsTextBox" Text="4" Width="30" VerticalAlignment="Center" TextChanged="OnBevelSettingsTextChanged"
+                         ToolTip="Number of segments"/>
+
+                <TextBlock Text="Profile:" Margin="10 0 3 0" VerticalAlignment="Center" />
+                <TextBox Name="BevelProfileTextBox" Text="0.5" Width="40" VerticalAlignment="Center" TextChanged="OnBevelSettingsTextChanged"
+                         ToolTip="Number between 0 and 1: 0.5 gives a circular arc, 0.25 is flat, less than 0.25 is concave, more than 0.5 is more convex"/>
+
+                <CheckBox Name="BevelVerticalEdgesCheckBox" Content="BevelVerticalEdges" IsChecked="False" Margin="20 0 0 0" VerticalAlignment="Center"
+                          ToolTip="Also bevels the vertical edges (the start and top bevel must have the same segments count)"
+                          Checked="OnBevelSettingsChanged" Unchecked="OnBevelSettingsChanged" />
+            </WrapPanel>
         </StackPanel>
     </Grid>
 </Page>

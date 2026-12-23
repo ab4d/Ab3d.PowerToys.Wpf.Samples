@@ -23,6 +23,9 @@ namespace Ab3d.PowerToys.Samples.Objects3D
     /// </summary>
     public partial class BoxVisual3DSample : Page
     {
+        // True when the sliders are changed from the code (and not by the user)
+        private bool _isUpdatingSliders;
+
         public BoxVisual3DSample()
         {
             InitializeComponent();
@@ -31,6 +34,10 @@ namespace Ab3d.PowerToys.Samples.Objects3D
             // This means that we will not use cached MeshGeometry3D and change its transformation to set the size of the box,
             // but will instead regenerate the MeshGeometry3D for each box.
             // This is needed because we are showing triangles and normals - we need MeshGeometry3D for that.
+            //
+            // The BevelAmount and BevelSegments properties are bound to sliders in XAML.
+            // The box is beveled only when both are more than 0 and when XCellsCount, YCellsCount and ZCellsCount are all 1
+            // (when the box is beveled, the cached MeshGeometry3D is not used).
 
             this.Loaded += new RoutedEventHandler(BoxVisual3DSample_Loaded);
         }
@@ -126,6 +133,48 @@ namespace Ab3d.PowerToys.Samples.Objects3D
                 return;
 
             UpdateTrianglesAndNormals();
+        }
+
+        // The box is beveled only when BevelAmount and BevelSegments are bigger than 0 and when all cells counts are 1.
+        // When the user changes the bevel sliders so that the bevel would be shown, then set all cells counts to 1.
+        private void OnBevelSliderValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (!this.IsLoaded || _isUpdatingSliders)
+                return;
+
+            if (BevelAmountSlider.Value > 0 && BevelSegmentsSlider.Value > 0)
+            {
+                _isUpdatingSliders = true;
+
+                try
+                {
+                    XCellsCountSlider.Value = 1;
+                    YCellsCountSlider.Value = 1;
+                    ZCellsCountSlider.Value = 1;
+                }
+                finally
+                {
+                    _isUpdatingSliders = false;
+                }
+            }
+        }
+
+        // When the user changes any cells count, then turn off the bevel (the bevel cannot be used with more than one cell)
+        private void OnCellsCountSliderValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (!this.IsLoaded || _isUpdatingSliders)
+                return;
+
+            _isUpdatingSliders = true;
+
+            try
+            {
+                BevelAmountSlider.Value = 0;
+            }
+            finally
+            {
+                _isUpdatingSliders = false;
+            }
         }
 
         private void BoxVisual3D1_GeometryChanged(object sender, EventArgs e)

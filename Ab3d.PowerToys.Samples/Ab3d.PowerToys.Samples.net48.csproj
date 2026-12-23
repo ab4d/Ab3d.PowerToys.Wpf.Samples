@@ -40,11 +40,11 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Ab3d.PowerToys, Version=12.0.9484.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
-      <HintPath>..\packages\Ab3d.PowerToys.12.0.9484\lib\net48\Ab3d.PowerToys.dll</HintPath>
+    <Reference Include="Ab3d.PowerToys, Version=12.1.9851.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ab3d.PowerToys.12.1.9851\lib\net48\Ab3d.PowerToys.dll</HintPath>
     </Reference>
-    <Reference Include="Ab3d.PowerToys.Input, Version=12.0.9484.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
-      <HintPath>..\packages\Ab3d.PowerToys.Input.12.0.9484\lib\net48\Ab3d.PowerToys.Input.dll</HintPath>
+    <Reference Include="Ab3d.PowerToys.Input, Version=12.1.9851.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ab3d.PowerToys.Input.12.1.9851\lib\net48\Ab3d.PowerToys.Input.dll</HintPath>
     </Reference>
     <Reference Include="AssimpNet">
       <SpecificVersion>False</SpecificVersion>
@@ -95,8 +95,17 @@
     <Compile Include="MouseCameraControllerSamples\CustomMouseEventsSample.xaml.cs">
       <DependentUpon>CustomMouseEventsSample.xaml</DependentUpon>
     </Compile>
+    <Compile Include="MouseCameraControllerSamples\CustomRotation3DMarkerSample.xaml.cs">
+      <DependentUpon>CustomRotation3DMarkerSample.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MouseCameraControllerSamples\CustomRotationMarkerSample.xaml.cs">
+      <DependentUpon>CustomRotationMarkerSample.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Objects3D\AdvancedBooleanOperations.xaml.cs">
       <DependentUpon>AdvancedBooleanOperations.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Objects3D\BevelSample.xaml.cs">
+      <DependentUpon>BevelSample.xaml</DependentUpon>
     </Compile>
     <Compile Include="Objects3D\ExtrudeAlongPathSettingsSample.xaml.cs">
       <DependentUpon>ExtrudeAlongPathSettingsSample.xaml</DependentUpon>
@@ -119,8 +128,17 @@
     <Compile Include="Objects3D\HierarchyWithContentVisual3D.xaml.cs">
       <DependentUpon>HierarchyWithContentVisual3D.xaml</DependentUpon>
     </Compile>
+    <Compile Include="OtherCameraControllers\CameraAxisPanelSample.xaml.cs">
+      <DependentUpon>CameraAxisPanelSample.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="OtherCameraControllers\CameraControlPanel.xaml.cs">
+      <DependentUpon>CameraControlPanel.xaml</DependentUpon>
+    </Compile>
     <Compile Include="OtherCameraControllers\CameraNavigationCirclesSample.xaml.cs">
       <DependentUpon>CameraNavigationCirclesSample.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="OtherCameraControllers\CameraPreviewPanelSample.xaml.cs">
+      <DependentUpon>CameraPreviewPanelSample.xaml</DependentUpon>
     </Compile>
     <Compile Include="Other\BasicWpf3dObjectsTutorial.xaml.cs">
       <DependentUpon>BasicWpf3dObjectsTutorial.xaml</DependentUpon>
@@ -257,6 +275,14 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="MouseCameraControllerSamples\CustomRotation3DMarkerSample.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="MouseCameraControllerSamples\CustomRotationMarkerSample.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="MouseCameraControllerSamples\QuickZoomSample.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -266,6 +292,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Objects3D\AdvancedBooleanOperations.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Objects3D\BevelSample.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -297,7 +327,19 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="OtherCameraControllers\CameraAxisPanelSample.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="OtherCameraControllers\CameraControlPanel.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="OtherCameraControllers\CameraNavigationCirclesSample.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="OtherCameraControllers\CameraPreviewPanelSample.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -389,10 +431,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="MouseCameraControllerSamples\CustomRotation3DMarker.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Page Include="OtherCameraControllers\MouseCameraControllerInfo.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -400,10 +438,6 @@
     <Page Include="Input\XInputCameraController.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
-    </Page>
-    <Page Include="MouseCameraControllerSamples\CustomRotationMarker.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="MouseCameraControllerSamples\MouseCameraControllerIntroPage.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -937,12 +971,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="OtherCameraControllers\CameraControlPanel.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Page Include="Cameras\CamerasIntroPage.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1129,17 +1157,11 @@
     <Compile Include="Input\Mouse3DSample.xaml.cs">
       <DependentUpon>Mouse3DSample.xaml</DependentUpon>
     </Compile>
-    <Compile Include="MouseCameraControllerSamples\CustomRotation3DMarker.xaml.cs">
-      <DependentUpon>CustomRotation3DMarker.xaml</DependentUpon>
-    </Compile>
     <Compile Include="OtherCameraControllers\MouseCameraControllerInfo.xaml.cs">
       <DependentUpon>MouseCameraControllerInfo.xaml</DependentUpon>
     </Compile>
     <Compile Include="Input\XInputCameraController.xaml.cs">
       <DependentUpon>XInputCameraController.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="MouseCameraControllerSamples\CustomRotationMarker.xaml.cs">
-      <DependentUpon>CustomRotationMarker.xaml</DependentUpon>
     </Compile>
     <Compile Include="MouseCameraControllerSamples\MouseCameraControllerIntroPage.xaml.cs">
       <DependentUpon>MouseCameraControllerIntroPage.xaml</DependentUpon>
@@ -1484,9 +1506,6 @@
     </Compile>
     <Compile Include="EventManager3D\EventPanels\MouseButton3DEventArgsPanel.xaml.cs">
       <DependentUpon>MouseButton3DEventArgsPanel.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="OtherCameraControllers\CameraControlPanel.xaml.cs">
-      <DependentUpon>CameraControlPanel.xaml</DependentUpon>
     </Compile>
     <Compile Include="Objects3D\AllVisualsSample.xaml.cs">
       <DependentUpon>AllVisualsSample.xaml</DependentUpon>

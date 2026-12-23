@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Media.Media3D;
+using Ab3d.Common;
 using Ab3d.Meshes;
 using Ab3d.Visuals;
 
@@ -66,6 +67,10 @@ namespace Ab3d.PowerToys.Samples.Objects3D
             // We also invert y so that y increased upwards (as the blue arrows shows) and not downwards as in Canvas coordinate system
             var centeredShapePositions = InvertYAndCenterPoints(_shapePositions);
 
+            // Beveled edges are defined by BevelSettings. When null, then no bevel is created.
+            BevelSettings bottomBevel, topBevel;
+            GetBevelSettings(out bottomBevel, out topBevel);
+
             try
             {
                 MeshGeometry3D extrudedMesh = Mesh3DFactory.CreateExtrudedMeshGeometry(positions: centeredShapePositions, 
@@ -75,7 +80,9 @@ namespace Ab3d.PowerToys.Samples.Objects3D
                                                                                        shapeYVector: shapeYVector3D, 
                                                                                        textureCoordinatesGenerationType: ExtrudeTextureCoordinatesGenerationType.Cylindrical,
                                                                                        addBottomTriangles: AddBottomTrianglesCheckBox.IsChecked ?? false, 
-                                                                                       addTopTriangles: AddTopTrianglesCheckBox.IsChecked ?? false);
+                                                                                       addTopTriangles: AddTopTrianglesCheckBox.IsChecked ?? false,
+                                                                                       bottomBevel: bottomBevel,
+                                                                                       topBevel: topBevel);
 
                 CreateGeometryModel(extrudedMesh);
 
@@ -469,6 +476,72 @@ namespace Ab3d.PowerToys.Samples.Objects3D
         {
             if (_isExtrudedModelShown)
                 CreateExtrudedModel();
+        }
+
+        private void OnBevelSettingsChanged(object sender, RoutedEventArgs e)
+        {
+            if (_isExtrudedModelShown)
+                CreateExtrudedModel();
+        }
+
+        private void OnBevelSettingsTextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (_isExtrudedModelShown)
+                CreateExtrudedModel();
+        }
+
+        /// <summary>
+        /// Sets the bevel settings (can be used from tests). The extruded model is updated when it is already shown.
+        /// </summary>
+        public void SetBevelSettings(bool useBottomBevel, bool useTopBevel, double amount, int segments, double profile, bool bevelVerticalEdges)
+        {
+            // Temporarily hide the model so that the model is not recreated on each change
+            bool isExtrudedModelShown = _isExtrudedModelShown;
+            _isExtrudedModelShown = false;
+
+            BottomBevelCheckBox.IsChecked = useBottomBevel;
+            TopBevelCheckBox.IsChecked = useTopBevel;
+            BevelAmountTextBox.Text = amount.ToString(CultureInfo.InvariantCulture);
+            BevelSegmentsTextBox.Text = segments.ToString(CultureInfo.InvariantCulture);
+            BevelProfileTextBox.Text = profile.ToString(CultureInfo.InvariantCulture);
+            BevelVerticalEdgesCheckBox.IsChecked = bevelVerticalEdges;
+
+            _isExtrudedModelShown = isExtrudedModelShown;
+
+            if (_isExtrudedModelShown)
+                CreateExtrudedModel();
+        }
+
+        // Returns BevelSettings for the start and top bevel (null when the bevel is not used or when the settings are not valid)
+        private void GetBevelSettings(out BevelSettings bottomBevel, out BevelSettings topBevel)
+        {
+            bottomBevel = null;
+            topBevel = null;
+
+            bool useBottomBevel = BottomBevelCheckBox.IsChecked ?? false;
+            bool useTopBevel   = TopBevelCheckBox.IsChecked ?? false;
+
+            if (!useBottomBevel && !useTopBevel)
+                return;
+
+            double amount, profile;
+            int segments;
+
+            if (!double.TryParse(BevelAmountTextBox.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out amount) || amount <= 0 ||
+                !int.TryParse(BevelSegmentsTextBox.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out segments) || segments < 1 ||
+                !double.TryParse(BevelProfileTextBox.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out profile) || profile < 0 || profile > 1)
+            {
+                return; // Invalid values - do not use bevel
+            }
+
+            bool bevelVerticalEdges = BevelVerticalEdgesCheckBox.IsChecked ?? false;
+
+            // The same settings are used for both bevels so the segments count is the same (this is required when BevelVerticalEdges is true)
+            if (useBottomBevel)
+                bottomBevel = new BevelSettings(amount, segments, profile, bevelVerticalEdges);
+
+            if (useTopBevel)
+                topBevel = new BevelSettings(amount, segments, profile, bevelVerticalEdges);
         }
     }
 }
